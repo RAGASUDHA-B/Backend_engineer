@@ -9,8 +9,15 @@ const getAllTasks = async () => {
     return result.rows;
 };
 
+const getTaskById=async(id)=>{
+    const result=await pool.query(
+        "Select *from tasks where id=$1",[id]
+    );
+    return result.rows[0];
+};
+
 module.exports = {
-    getAllTasks
+    getAllTasks,getTaskById
 };
 
 

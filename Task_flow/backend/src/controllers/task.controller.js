@@ -1,4 +1,4 @@
-const taskService = require("../services/taskService");
+const taskService = require("../services/task.service");
 const getAllTasks = async (req, res) => {
     try {
         const tasks = await taskService.getAllTasks();
@@ -15,6 +15,13 @@ const getAllTasks = async (req, res) => {
         });
     }
 };
+
+const getTaskById=async(req,res)=>{
+    try{
+        const id=req.params.id;
+        const task=await taskService.
+    }
+}
 
 module.exports = {
     getAllTasks

@@ -24,12 +24,12 @@ const getTaskById=async(req,res)=>{
             return res.status(404).json({
                 success:false,
                 message:"task not found"
-            });
+            });}
             res.status(200).json({
                 success:true,
                 data:task
             });
-        }
+        
     }catch(error){
         console.error("error fetching task",error.message);
         res.status(500).json({
@@ -41,7 +41,8 @@ const getTaskById=async(req,res)=>{
 
 const createTask=async(req,res)=>{
     try{
-        const{user_id,title,description,priority,staus}=req.body;
+        const{user_id,title,description,priority,status}=req.body;
+        console.log("Received task data:", req.body);
         if(!user_id || !title){
             return res.status(400).json({
                 success:false,

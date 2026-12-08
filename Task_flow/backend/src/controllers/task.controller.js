@@ -71,6 +71,45 @@ const createTask=async(req,res)=>{
     }
 };
 
+
+const updateTask=async(req,res)=>{
+    try{
+        const id=req.params.id;
+        const {title,description,priority,status}=req.body;
+
+        if(!title || !priority || !status){
+            return res.status(400).json({
+                success:false,
+                message:"Title,priority and status are required"
+            });
+        }
+
+        const task=await taskService.updateTask(id,{
+title,description,priority,status
+        });
+
+        if(!task){
+            return res.status(404).json({
+                success:false,
+                message:"task not found"
+            });
+        }
+        res.status(200).json({
+            success:true,
+            message:"task updated successfully",
+            data:task
+        });
+    }
+    catch(error){
+        console.error("error updating task:",error.message);
+        res.status(500).json({
+            success:false,
+            message:"Failed to update task"
+        });
+    }
+};
+
+
 module.exports = {
-    getAllTasks,getTaskById,createTask
+    getAllTasks,getTaskById,createTask,updateTask
 };

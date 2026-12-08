@@ -24,8 +24,17 @@ const createTask=async (task)=>{
     );
     return result.rows[0];
 };
+
+const updateTask=async(id,task)=>{
+    const {title,description,priority,status}=task;
+    const result=await pool.query(
+        `update tasks set title=$1,description=$2,priority=$3,status=$4,updated_at=CURRENT_TIMESTAMP WHERE id=$5 returning*`,[title,description,priority,status,id]
+    );
+    return result.rows[0];
+}
+
 module.exports = {
-    getAllTasks,getTaskById,createTask
+    getAllTasks,getTaskById,createTask,updateTask
 };
 
 

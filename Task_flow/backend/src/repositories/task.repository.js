@@ -16,6 +16,14 @@ const getTaskById=async(id)=>{
     return result.rows[0];
 };
 
+
+const createTask=async (task)=>{
+    const{user_id,title,description,priority,status}=task;
+    const result=await pool.query(
+        `insert into tasks(user_id,title,description,priority,status)values($1,$2,$3,$4,$5)returning*`,[user_id,title,description,priority,status]
+    );
+    return result.rows[0];
+};
 module.exports = {
     getAllTasks,getTaskById
 };

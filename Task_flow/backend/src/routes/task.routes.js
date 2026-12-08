@@ -4,4 +4,7 @@ const router=express.Router();
 const taskController=require("../controllers/task.controller");
 
 router.get("/",taskController.getAllTasks);
+router.get("/:id",taskController.getTaskById);
+router.post("/",taskController.createTask);
+
 module.exports=router;

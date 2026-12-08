@@ -10,6 +10,10 @@ const getTaskById=async(id)=>{
     return task;
 };
 
+const createTask=async(task)=>{
+    return await taskRepository.createTask(task);
+};
+
 module.exports={
-    getAllTasks,getTaskById
+    getAllTasks,getTaskById,createTask
 };

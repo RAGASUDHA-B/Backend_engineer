@@ -19,10 +19,57 @@ const getAllTasks = async (req, res) => {
 const getTaskById=async(req,res)=>{
     try{
         const id=req.params.id;
-        const task=await taskService.
+        const task=await taskService.getTaskById(id);
+        if(!task){
+            return res.status(404).json({
+                success:false,
+                message:"task not found"
+            });
+            res.status(200).json({
+                success:true,
+                data:task
+            });
+        }
+    }catch(error){
+        console.error("error fetching task",error.message);
+        res.status(500).json({
+            success:false,
+            message:"Failed to fetch task"
+        });
     }
 }
 
+const createTask=async(req,res)=>{
+    try{
+        const{user_id,title,description,priority,staus}=req.body;
+        if(!user_id || !title){
+            return res.status(400).json({
+                success:false,
+                message:"user_id and title are required"
+            });
+        }
+        const task=await taskService.createTask({
+            user_id,
+            title,
+            description,
+            priority,
+            status
+        });
+        res.status(201).json({
+            success:true,
+            message:"task created successfully",
+            data:task
+        });
+    }
+    catch(error){
+        console.error("error creating task:",error.message);
+        res.status(500).json({
+            success:false,
+            message:"failed to create a task"
+        });
+    }
+};
+
 module.exports = {
-    getAllTasks
+    getAllTasks,getTaskById,createTask
 };

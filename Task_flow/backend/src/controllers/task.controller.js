@@ -109,7 +109,32 @@ title,description,priority,status
     }
 };
 
+const deleteTask=async(req,res)=>{
+    try{
+        const id=req.params.id;
+        const task=await taskService.deleteTask(id);
+
+        if(!task){
+            return res.status(404).json({
+                success:false,
+                message:"Task not found"
+            });
+        }
+        res.status(200).json({
+            success:true,
+            message:"task deleted successfully",
+            data:task
+        });
+    }
+    catch(error){
+        console.error("error deleting task:",error.message);
+        res.status(500).json({
+            success:false,
+            message:"Failed to delete task"
+        });
+    }
+};
 
 module.exports = {
-    getAllTasks,getTaskById,createTask,updateTask
+    getAllTasks,getTaskById,createTask,updateTask,deleteTask
 };

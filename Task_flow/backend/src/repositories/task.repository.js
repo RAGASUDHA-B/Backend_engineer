@@ -33,8 +33,16 @@ const updateTask=async(id,task)=>{
     return result.rows[0];
 }
 
+
+const deleteTask=async(id)=>{
+    const result=await pool.query(
+        "delete from tasks where id=$1 returning *",[id]
+    );
+    return result.rows[0];
+};
+
 module.exports = {
-    getAllTasks,getTaskById,createTask,updateTask
+    getAllTasks,getTaskById,createTask,updateTask,deleteTask
 };
 
 

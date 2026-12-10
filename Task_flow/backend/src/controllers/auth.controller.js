@@ -10,6 +10,9 @@ const register=async (req,res)=>{
                 message:"name,email and password are required"
             });
         }
+        const user=await authService.registerUser(
+            name,email,password
+        );
         return res.status(201).json({
             success:true,
             message:"registered successfully",

@@ -1,11 +1,14 @@
 const express=require("express")
 const pool=require("./config/db");
 const taskRoutes=require("./routes/task.routes");
+const authRoutes=require("./routes/auth.routes");
 
 const app=express();
 app.use(express.json());
 
+
 app.use("/api/tasks",taskRoutes);
+app.use("/api/auth",authRoutes);
 
 app.get("/",(req,res)=>{
     res.send("welcome to taskflow backend!");

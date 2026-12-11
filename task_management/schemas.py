@@ -16,3 +16,10 @@ class CategoryCreate(BaseModel):
 class TaskCategoryCreate(BaseModel):
     task_id:int
     category_id:int
+
+class TaskResponse(BaseModel):
+    task_id:int
+    name:str
+    status:str
+    student_id:int
+    categories:list[str]

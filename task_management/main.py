@@ -1,7 +1,7 @@
 from fastapi import FastAPI,Depends,HTTPException
 from database import engine,Base,SessionLocal
 from models import Student,Task,Category,Taskcategory
-from schemas import StudentCreate,TaskCreate
+from schemas import StudentCreate,TaskCreate,TaskCategoryCreate,CategoryCreate,TaskResponse
 
 Base.metadata.create_all(bind=engine)
 app=FastAPI()
@@ -103,7 +103,7 @@ def create_task(task:TaskCreate,db=Depends(get_db)):
 def get_tasks(db=Depends(get_db)):
     return db.query(Task).all()
 
-@app.get("/tasks/{task_id}")
+@app.get("/tasks/{task_id}",response_model=TaskResponse)
 def get_task(task_id:int,db=Depends(get_db)):
     task=db.query(Task).filter(Task.task_id==task_id).first()
     if task is None:
@@ -111,7 +111,16 @@ def get_task(task_id:int,db=Depends(get_db)):
             status_code=404,
             detail="task not found"
         )
-    return task
+    return {
+        "task_id":task.task_id,
+        "name":task.name,
+        "status":task.status,
+        "student_id":task.student_id,
+        "categories":[
+            category.category_name
+            for category in task.categories
+        ]
+    }
 
 @app.put("/tasks/{task_id}")
 def update_task(
@@ -120,7 +129,7 @@ def update_task(
    db=Depends(get_db)
 ):
     task=db.query(Task).filter(Task.task_id==task_id).first()
-    if task is none:
+    if task is None:
         raise HTTPException(
             status_code=404,
             detail="task not found"

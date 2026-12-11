@@ -33,7 +33,7 @@ class Category(Base):
     tasks=relationship(
         "Task",
         secondary="task_category",
-        back_populates="Categories"
+        back_populates="categories"
     )
 
 class Taskcategory(Base):

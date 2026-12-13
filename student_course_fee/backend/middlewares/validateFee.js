@@ -1,10 +1,21 @@
-import {validateFee} from "../validators/feeValidator.js";
+import {
+    validateFee as checkFee,
+    validateFeeId as checkFeeId
+} from "../validators/feeValidator.js";
 
-export function validateFeeMiddleware(req,res,next){
-    try{
-        validateFee(req.body);
+export function validateFee(req, res, next) {
+    try {
+        checkFee(req.body);
         next();
-    }catch(error){
+    } catch (error) {
+        next(error);
+    }
+}
+
+export function validateFeeId(req, res, next) {
+    try {
+        checkFeeId(req, res, next);
+    } catch (error) {
         next(error);
     }
 }

@@ -43,7 +43,7 @@ export async function updateFee(id,data){
     const query=`UPDATE student_fees set student_name=$1,
     department=$2,course_Fee=$3,percentage=$4,scholarship_percentage=$5,scholarship_amount=$6,hostel_facility=$7,hostel_fee=$8,total_fee=$9 where fee_id =$10 returning*;`;
     const values=[student_name,department,course_fee,percentage,scholarship_percentage,scholarship_amount,hostel_facility,hostel_fee,total_fee,id];
-    const result.rows[0];
+    return result.rows[0];
 }
 
 export async function deleteFee(id){

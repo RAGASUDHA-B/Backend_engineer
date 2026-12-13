@@ -1,56 +1,55 @@
-export function calculateScholarship(percentage){
-    if(percentage>=90){
-        return 30;
-    }
-    else if(percentage>=80){
-        return 20;
-    }
-    else if(percentage>=70){
-        return 10;
-    }  
-    else{
-        return 0;
-    }
+import {
+    calculateFee
+} from "./feeCalculationService.js";
+
+import {
+    createFee as saveFee,
+    getAllFees,
+    getFeeById as findFeeById,
+    updateFee as updateFeeRecord,
+    deleteFee as deleteFeeRecord
+} from "../repositories/feeRepository.js";
+
+import AppError from "../utils/AppError.js";
+
+export async function createStudentFee(data) {
+    const calculatedData = calculateFee(data);
+
+    return await saveFee(calculatedData);
 }
 
-export function calculatefee(data){
-    const{
-        student_name,department,course_fee,percentage,hostel_facility
-    }=data;
+export async function getStudentFees() {
+    return await getAllFees();
+}
 
-    if(!student_name || !department){
-        throw new Error("enter student name and departemtn are required field");
+export async function getStudentFeeById(id) {
+    const fee = await findFeeById(id);
 
+    if (!fee) {
+        throw new AppError("Student fee record not found", 404);
     }
 
-    if(!Number.isFinite(Number(course_fee)) || Number(course_fee)<0){
-        throw new Error("course fee should be non negative value");
+    return fee;
+}
+
+export async function updateStudentFee(id, data) {
+    const calculatedData = calculateFee(data);
+
+    const updatedFee = await updateFeeRecord(id, calculatedData);
+
+    if (!updatedFee) {
+        throw new AppError("Student fee record not found", 404);
     }
 
-    if(!Number.isFinite(Number(percentage)) || Number(percentage)<0 || Number(percentage)>100){
-        throw new Error("percentage must be between 0 and 100");
+    return updatedFee;
+}
+
+export async function deleteStudentFee(id) {
+    const deletedFee = await deleteFeeRecord(id);
+
+    if (!deletedFee) {
+        throw new AppError("Student fee record not found", 404);
     }
-    if(typeof hostel_facility !== "boolean"){
-        throw new Error("hostel facility must be true or false");
-    }
 
-    const fee=Number(course_fee);
-    const marks=Number(percentage);
-    const scholarship_percentage=calculateScholarship(marks);
-    const hostel_fee=hostel_facility?5000:0;
-    const scholarship_amount=fee*scholarship_percentage/100;
-
-    const total_fee=fee-scholarship_amount+hostel_fee;
-
-    return{
-        student_name,
-        department,
-        course_fee:fee,
-        percentage:marks,
-        scholarship_percentage,
-        scholarship_amount,
-        hostel_facility,
-        hostel_fee,
-        total_fee
-    };
+    return deletedFee;
 }

@@ -1,13 +1,13 @@
-import "dotenv/config";
 import pg from "pg";
+import {config} from "./config.js";
 const { Pool } = pg;
 
 const pool=new Pool({
-    host:process.env.DB_HOST,
-    user:process.env.DB_USER,
-    port:process.env.DB_PORT,
-    password:process.env.DB_PASSWORD,
-    database:process.env.DB_NAME
+    host:config.database.host,
+    user:config.database.port,
+    port:config.database.user,
+    password:config.database.password,
+    database:config.database.name
 });
 
 export default pool;

@@ -8,7 +8,7 @@ import{
 
 import AppError from "../utils/AppError.js";
 
-export async function createFee(req,res){
+async function createFee(req,res){
     const calculatedData=feeService.calculateFee(req.body);
     const savedData=await saveFee(calculatedData);
 
@@ -19,7 +19,7 @@ export async function createFee(req,res){
     });
 }
 
-export async function getAllFeeRecords(req,res){
+async function getAllFeeRecords(req,res){
     const fees=await getAllFees();
     res.status(200).json({
         success:true,
@@ -27,7 +27,7 @@ export async function getAllFeeRecords(req,res){
     });
 }
 
-export async function getFeeRecordById(req,res){
+async function getFeeRecordById(req,res){
     const id=Number(req.params.id);
 
     if(!Number.isInteger(id) || id<=0){
@@ -42,3 +42,5 @@ export async function getFeeRecordById(req,res){
         data:fee
     });
 }
+
+export default {createFee,getAllFeeRecords,getFeeRecordById};

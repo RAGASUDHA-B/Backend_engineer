@@ -1,6 +1,6 @@
 import app from "./app.js";
 import pool from "./config/db.js";
-import {PORT} from "./config/config.js";
+import {config} from "./config/config.js";
 
 
 async function startServer() {

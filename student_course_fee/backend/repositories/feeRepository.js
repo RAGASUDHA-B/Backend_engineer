@@ -1,5 +1,5 @@
-const pool=require("../config/db");
-async function createFee(data){
+import pool from "../config/db.js"   //////////
+export async function createFee(data){
     const{
         student_name,
         department,
@@ -25,19 +25,15 @@ async function createFee(data){
     return result.rows[0];
 }
 
-async function getAllFees(){
+export async function getAllFees(){
     const result=await pool.query("select*from student_fees order by fee_id desc");
     return result.rows;
 }
 
-async function getFeeById(id){
+export async function getFeeById(id){
     const result=await pool.query("select*from student_fees where fee_id=$1",[id]);
     return result.rows[0];
 }
 
-module.exports={
-    createFee,
-    getAllFees,
-    getFeeById     
-};
+
 

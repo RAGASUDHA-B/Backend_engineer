@@ -1,10 +1,16 @@
-const express=require("express");
-const router=express.Router();
+import express from "express";
+import {
+    createFee,
+    getAllFeeRecords,
+    getFeeRecordById
+} from "../controllers/feeController.js";
 
-const feeController=require("../controllers/feeController");
+import { asyncHandler } from "../middlewares/asyncHandler.js";
 
-router.post("/",feeController.createFee);
-router.get("/",feeController.getAllFees);
-router.get("/:id",feeController.getFeeById);
+const router = express.Router();
 
-module.exports=router;
+router.post("/", asyncHandler(createFee));
+router.get("/", asyncHandler(getAllFeeRecords));
+router.get("/:id", asyncHandler(getFeeRecordById));
+
+export default router;

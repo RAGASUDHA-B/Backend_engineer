@@ -1,4 +1,4 @@
-function calculateScholarship(percentage){
+export function calculateScholarship(percentage){
     if(percentage>=90){
         return 30;
     }
@@ -11,9 +11,9 @@ function calculateScholarship(percentage){
     else{
         return 0;
     }
-};
+}
 
-function calculatefee(data){
+export function calculatefee(data){
     const{
         student_name,department,course_fee,percentage,hostel_facility
     }=data;
@@ -54,7 +54,3 @@ function calculatefee(data){
         total_fee
     };
 }
-module.exports={
-    calculateScholarship,
-    calculatefee
-};

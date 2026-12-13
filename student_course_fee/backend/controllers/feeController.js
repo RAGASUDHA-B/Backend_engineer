@@ -1,67 +1,44 @@
-const feeService=require("../services/feeService");
-const feeRepository=require("../repositories/feeRepository");
+import * as feeService from "../services/feeService.js";
 
-async function createFee(req,res){
-    try{
-        const calculatedData=feeService.calculatefee(req.body);
-        const saveData=await feeRepository.createFee(calculatedData);
-
-        return res.status(201).json({
-            message:"created successfullly",
-            data:saveData
-        });
-    }
-    catch(error){
-        const statusCode=error.statusCode || 400
-        return res.status(statusCode).json({
-            message:error.message
-        });
-    }
-} 
-
-async function getAllFees(req,res){
-    try{
-        const data=await feeRepository.getAllFees();
-        return res.status(200).json({
-            message:"fetched successfully",
-            data:data
-        });
-
-    }
-    catch(error){
-        const statuscode=error.statusCode || 400;
-        res.status(statuscode).json({
-            message:"cannot be fetched server issues"
-        });
-    }
-}
-
-async function getFeeById(req,res){
-    try{
-        const id=req.params.id;
-        const data=await feeRepository.getFeeById(id);
-
-        if(!data){
-            return res.status(404).json(
-                {
-                    message:"id not found"
-                }
-            );
-        }
-        return res.status(200).json({
-            message:"fetch by id successfully fetched",
-            data:data
-        });
-    }
-    catch(error){
-        res.status(500).json({
-            message:"cannot got server issue",
-        });
-    }
-}
-
-module.exports={
-    createFee,
+import{
+    createFee as saveFee,
     getAllFees,
-    getFeeById
-};
+    getFeeById as findFeeById
+}from "../repositories/feeRepository.js";
+
+import AppError from "../utils/AppError.js";
+
+export async function createFee(req,res){
+    const calculatedData=feeService.calculateFee(req.body);
+    const savedData=await saveFee(calculatedData);
+
+    res.status(201).json({
+        success:true,
+        message:"student fee created successfully",
+        data:savedData
+    });
+}
+
+export async function getAllFeeRecords(req,res){
+    const fees=await getAllFees();
+    res.status(200).json({
+        success:true,
+        data:fees
+    });
+}
+
+export async function getFeeRecordById(req,res){
+    const id=Number(req.params.id);
+
+    if(!Number.isInteger(id) || id<=0){
+        throw new AppError("Invalid fee Id",422);
+    }
+    const fee=await findFeeById(id);
+    if(!fee){
+        throw new AppError("student fee record not found",404);
+    }
+    res.status(200).json({
+        success:true,
+        data:fee
+    });
+}

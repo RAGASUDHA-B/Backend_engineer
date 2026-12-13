@@ -1,10 +1,7 @@
+import app from "./app.js";
+import pool from "./config/db.js";
+import {PORT} from "./config/config.js";
 
-require("dotenv").config();
-
-const app = require("./app");
-const pool = require("./config/db");
-
-const PORT = process.env.PORT || 5000;
 
 async function startServer() {
     try {

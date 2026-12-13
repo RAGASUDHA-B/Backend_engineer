@@ -1,8 +1,8 @@
-const express=require("express");
-const cors=require("cors");
+import express from "express";
+import cors from "cors";
+import feeRoutes from "./routes/feeRoutes.js"
+import {errorHandler} from "./middlewares/errorHandler.js";
 
-require("dotenv").config();
-const feeRoutes=require("./routes/feeRoutes");
 const app=express();
 
 app.use(cors());
@@ -12,5 +12,6 @@ app.get("/",(req,res)=>{
     res.send("server running on api perfectly");
 });
 app.use("/api/fees",feeRoutes);
+app.use(errorHandler);
 
-module.exports=app;
+export default app;

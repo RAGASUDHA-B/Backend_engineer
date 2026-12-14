@@ -1,4 +1,4 @@
-export function calculateScholarship(percentage) {
+function calculateScholarship(percentage) {
     if (percentage >= 90) return 30;
     if (percentage >= 80) return 20;
     if (percentage >= 70) return 10;
@@ -10,7 +10,7 @@ function roundMoney(value) {
     return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-export function calculateFee(data) {
+function calculateFee(data) {
     const fee = Number(data.course_fee);
     const percentage = Number(data.percentage);
 
@@ -39,3 +39,7 @@ export function calculateFee(data) {
         total_fee
     };
 }
+
+export default {
+    calculateScholarship,calculateFee
+};

@@ -1,6 +1,6 @@
 import feeservice from "../services/feeService.js";
 
-export async function createFee(req,res){
+async function createFee(req,res){
     const fee=await feeservice.createStudentFee(req.body);
 
     res.status(201).json({
@@ -10,7 +10,7 @@ export async function createFee(req,res){
     });
 }
 
-export async function getAllFees(req,res){
+async function getAllFees(req,res){
     const fees=await feeservice.getStudentFees();
     res.status(200).json({
         success:true,
@@ -19,7 +19,7 @@ export async function getAllFees(req,res){
     });
 }
 
-export async function getFeeById(req,res){
+async function getFeeById(req,res){
     const id=Number(req.params.id);
     const fee=await feeservice.getStudentFeeById(id);
     res.status(200).json({
@@ -29,7 +29,7 @@ export async function getFeeById(req,res){
     });
 }
 
-export async function updateFee(req,res){
+async function updateFee(req,res){
     const id=Number(req.params.id);
     const fee=await feeservice.updateStudentFee(id,req.body);
     res.status(200).json({
@@ -38,3 +38,6 @@ export async function updateFee(req,res){
         data:fee
     });
 }
+export default{
+    createFee,getAllFees,getFeeById,updateFee
+};

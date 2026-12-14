@@ -1,4 +1,4 @@
-export function validateFee(data){
+function validateFee(data){
     const{
         student_name,department,course_fee,percentage,hostel_facility}=data;
 
@@ -29,7 +29,7 @@ export function validateFee(data){
     return true;
 }
 
-export function validateFeeId(req,res,next){
+function validateFeeId(req,res,next){
     const id=req.params.id;
 
     if(!/^[1-9]\d*$/.test(id)){
@@ -37,3 +37,7 @@ export function validateFeeId(req,res,next){
     }
     next();
 }
+
+export default {
+     validateFee,validateFeeId
+};

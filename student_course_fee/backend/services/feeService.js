@@ -1,29 +1,19 @@
-import {
-    calculateFee
-} from "./feeCalculationService.js";
-
-import {
-    createFee as saveFee,
-    getAllFees,
-    getFeeById as findFeeById,
-    updateFee as updateFeeRecord,
-    deleteFee as deleteFeeRecord
-} from "../repositories/feeRepository.js";
-
+import FeeCalculation from "./feeCalculationService.js";
+import feeRepository from "../repositories/feeRepository.js";
 import AppError from "../utils/AppError.js";
 
-export async function createStudentFee(data) {
-    const calculatedData = calculateFee(data);
+async function createStudentFee(data) {
+    const calculatedData = FeeCalculation.calculateFee(data);
 
-    return await saveFee(calculatedData);
+    return await feeRepository.createFee(calculatedData);
 }
 
-export async function getStudentFees() {
-    return await getAllFees();
+async function getStudentFees() {
+    return await feeRepository.getAllFees();
 }
 
-export async function getStudentFeeById(id) {
-    const fee = await findFeeById(id);
+async function getStudentFeeById(id) {
+    const fee = await feeRepository.getFeeById(id);
 
     if (!fee) {
         throw new AppError("Student fee record not found", 404);
@@ -32,10 +22,10 @@ export async function getStudentFeeById(id) {
     return fee;
 }
 
-export async function updateStudentFee(id, data) {
-    const calculatedData = calculateFee(data);
+async function updateStudentFee(id, data) {
+    const calculatedData = FeeCalculation.calculateFee(data);
 
-    const updatedFee = await updateFeeRecord(id, calculatedData);
+    const updatedFee = await feeRepository.updateFee(id, calculatedData);
 
     if (!updatedFee) {
         throw new AppError("Student fee record not found", 404);
@@ -44,8 +34,8 @@ export async function updateStudentFee(id, data) {
     return updatedFee;
 }
 
-export async function deleteStudentFee(id) {
-    const deletedFee = await deleteFeeRecord(id);
+async function deleteStudentFee(id) {
+    const deletedFee = await feeRepository.deleteFee(id);
 
     if (!deletedFee) {
         throw new AppError("Student fee record not found", 404);
@@ -53,3 +43,7 @@ export async function deleteStudentFee(id) {
 
     return deletedFee;
 }
+
+export default {
+    createStudentFee,getStudentFees,getStudentFeeById,updateStudentFee,deleteStudentFee
+};

@@ -1,5 +1,5 @@
 import pool from "../config/db.js"   //////////
-async function createFee(data){
+async function create(data){
     const{
         student_name,
         department,
@@ -25,17 +25,17 @@ async function createFee(data){
     return result.rows[0];
 }
 
-async function getAllFees(){
+async function list(){
     const result=await pool.query("select*from student_fees order by fee_id desc");
     return result.rows;
 }
 
-async function getFeeById(id){
+async function get(id){
     const result=await pool.query("select*from student_fees where fee_id=$1",[id]);
     return result.rows[0];
 }
 
-async function updateFee(id,data){
+async function update(id,data){
     const{
         student_name,department,course_fee,percentage,scholarship_percentage,scholarship_amount,hostel_facility,hoste_fee,total_fee
     }=data;
@@ -46,11 +46,11 @@ async function updateFee(id,data){
     return result.rows[0];
 }
 
-async function deleteFee(id){
+async function deleterecord(id){
     const result=await pool.query("delete from student_fees where fee_id=$1 returning *",[id]);
     return result.rows[0];
 }
-export default {createFee,getAllFees,getFeeById,updateFee,deleteFee};
+export default {create,list,get,update,deleterecord};
 
 
 

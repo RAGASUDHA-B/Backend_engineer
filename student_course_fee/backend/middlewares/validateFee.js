@@ -11,7 +11,8 @@ function validateFee(req, res, next) {
 
 function validateFeeId(req, res, next) {
     try {
-        feeValidator.validateFeeId(req, res, next);
+        feeValidator.validateFeeId(req.params.id);
+        next();
     } catch (error) {
         next(error);
     }

@@ -1,7 +1,7 @@
 import feeservice from "../services/feeService.js";
 
-async function createFee(req,res){
-    const fee=await feeservice.createStudentFee(req.body);
+async function create(req,res){
+    const fee=await feeservice.create(req.body);
 
     res.status(201).json({
         success:true,
@@ -10,8 +10,8 @@ async function createFee(req,res){
     });
 }
 
-async function getAllFees(req,res){
-    const fees=await feeservice.getStudentFees();
+async function list(req,res){
+    const fees=await feeservice.list();
     res.status(200).json({
         success:true,
         message:"student fee records fetched successfully",
@@ -19,9 +19,9 @@ async function getAllFees(req,res){
     });
 }
 
-async function getFeeById(req,res){
+async function get(req,res){
     const id=Number(req.params.id);
-    const fee=await feeservice.getStudentFeeById(id);
+    const fee=await feeservice.get(id);
     res.status(200).json({
         success:true,
         message:"student fee record fetched successfully",
@@ -29,9 +29,9 @@ async function getFeeById(req,res){
     });
 }
 
-async function updateFee(req,res){
+async function update(req,res){
     const id=Number(req.params.id);
-    const fee=await feeservice.updateStudentFee(id,req.body);
+    const fee=await feeservice.update(id,req.body);
     res.status(200).json({
         success:true,
         message:"student fee updated successfully",
@@ -39,5 +39,6 @@ async function updateFee(req,res){
     });
 }
 export default{
-    createFee,getAllFees,getFeeById,updateFee
+    create,list,get,update
 };
+

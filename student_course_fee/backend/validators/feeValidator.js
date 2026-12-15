@@ -1,11 +1,11 @@
 function validateFee(data){
     const{
         student_name,department,course_fee,percentage,hostel_facility}=data;
-
     if(!student_name || !department){
             throw new TypeError("Student name and department are required");
 
     }
+
     if(typeof student_name!=="string" || student_name.trim()===""){
         throw new TypeError("student name is required and must be a string");
     }
@@ -25,17 +25,15 @@ function validateFee(data){
     }
     if(typeof hostel_facility!=="boolean"){
         throw new TypeError("Invalid hostel facility");
-    }
+    }     
     return true;
 }
 
-function validateFeeId(req,res,next){
-    const id=req.params.id;
-
-    if(!/^[1-9]\d*$/.test(id)){
-        return next(new TypeError("invalid fee id"));
+function validateFeeId(id){
+    if(!/^[1-9]\d*$/.test(String(id))){
+        return new TypeError("invalid fee id");
     }
-    next();
+    return true;
 }
 
 export default {

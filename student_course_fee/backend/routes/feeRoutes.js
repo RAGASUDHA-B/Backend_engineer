@@ -1,6 +1,8 @@
 import express from "express";
+
 import feeController from "../controllers/feeController.js";
-import validate from "../middlewares/validateFee.js";
+
+import validate from "../middlewares/validate.js";
 import { asyncHandler } from "../middlewares/asyncHandler.js";
 
 const router = express.Router();

@@ -38,7 +38,17 @@ async function update(req,res){
         data:fee
     });
 }
+
+async function deleterecord(req,res){
+    const id=Number(req.params.id);
+    const fee=await feeService.deleterecord(id);
+    res.status(200).json({
+        success:true,
+        message:"Student fee deleted successfully",
+        data:fee
+    });
+}
 export default{
-    create,list,get,update
+    create,list,get,update,deleterecord
 };
 

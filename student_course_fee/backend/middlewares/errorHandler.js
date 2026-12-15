@@ -1,25 +1,23 @@
 import AppError from "../utils/AppError.js";
 
 export function errorHandler(error, req, res, next) {
-    console.error("Error:",error);
 
-    let statusCode = 500;
+    console.error("Error:", error);
 
-    if (error instanceof TypeError) {
-        statusCode = 422;
+    if (res.headersSent) {
+        return next(error);
     }
-    else if(error instanceof AppError){
-        statusCode=error.statusCode;
-    }
-    else if(error.status){
-        statusCode=error.status;
-    }
-    const message=statusCode>=500?"Internal server error":error.message;
+
+    const statusCode = error instanceof AppError
+        ? error.statusCode
+        : 500;
+
+    const message = error instanceof AppError
+        ? error.message
+        : "Internal server error";
 
     res.status(statusCode).json({
         success: false,
         message
     });
 }
-
-//midleware .name change ,
